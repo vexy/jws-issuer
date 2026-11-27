@@ -7,34 +7,38 @@
 
 class EnvReader {
 private:
-    const std::string envPath = ".env";
     std::unordered_map<std::string, std::string> vars_;
 
 public:
-    explicit EnvReader() {
+    explicit EnvReader(const std::string& envPath = ".env") {
         std::ifstream file(envPath);
         std::string line;
 
         while (std::getline(file, line)) {
-            if (line.empty() || line[0] == '#') {
+            // skip comments and empty lines
+            if (!line.empty() && line.back() == '\r') {
+                line.pop_back();
+            }
+            if (line.empty() || line.front() == '#') {
                 continue;
             }
 
-            auto eq = line.find('=');
-            if (eq == std::string::npos || eq == 0) {
+            auto equal_position = line.find('=');
+            if (equal_position == std::string::npos || equal_position == 0) {
                 continue;
             }
 
-            vars_[line.substr(0, eq)] = line.substr(eq + 1);
+            // extract keys and values
+            std::string key = line.substr(0, equal_position);
+            std::string value = line.substr(equal_position + 1);
+
+            vars_[key] = value;
         }
     }
 
     std::optional<std::string> get(const std::string& key) const {
         auto it = vars_.find(key);
-        if (it != vars_.end()) {
-            return it->second;
-        }
-        return std::nullopt;
+        return (it != vars_.end()) ? std::optional<std::string>{it->second} : std::nullopt;
     }
 
     std::string get_or(const std::string& key, const std::string& default_val) const {
