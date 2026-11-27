@@ -1,6 +1,36 @@
-# Build outputs
+# Build directories & generated files
 build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
+_deps/
 
-# Environment variables
+# Compiled binaries & object files
+*.o
+*.obj
+*.a
+*.dylib
+*.so
+jws_mac_demo
+
+# Environment secrets & cryptographic keys
 .env
 .env.*
+!.env.example
+*.pem
+*.key
+*.pub
+
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDEs
+.vscode/
+.idea/
+*.xcworkspace/
+*.xcodeproj/
