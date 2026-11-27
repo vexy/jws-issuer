@@ -2,8 +2,15 @@
   <img src="assets/jws-logo.png" alt="JWS - JSON Web Signature" width="220" />
 </p>
 
-# $\color{green}{\text{JWS Issuer}}$ $\color{orange}{\text{by}}$ $\color{blue}{\text{Vexy}}$
+<h1 align="center">JWS Issuer (EdDSA / Ed25519)</h1>
+
+<p align="center">
+  A lightweight C++20 demo for signing and verifying JSON Web Signatures (RFC 7515) using the <strong>EdDSA (Ed25519)</strong> algorithm on macOS.
+</p>
+
+# $\color{green}{\text{JWS Issuer (EdDSA / Ed25519)}}$ $\color{orange}{\text{by}}$ $\color{blue}{\text{Vexy}}$
 This repo contains simple code snippet for creating, signing and verifying JWS signatures.  
+JWT claims and other parameters are read from `.env` file, allowing easy customization and future expansion.
 
 > [!NOTE]
 > This is `macOS` codebase that *should* work on Linux. Right now, `Windows` systems are not supported.  
@@ -27,8 +34,14 @@ brew install openssl@3
 
 `jwt-cpp` is handled inside [CMakeLists.txt](CmakeLists.txt) and is directly fetched from [official GitHub repository](https://github.com/Thalhammer/jwt-cpp).
 
+### Key generation
+> [!IMPORTANT]
+> You must generate your Ed25519 key pair before running the demo. The application expects ed25519_private.pem and ed25519_public.pem (or custom paths configured in .env) to exist on disk.
+
+You can create keys manually, or use `gen_keys.sh` script. See [KEY_GENERATION](KEY_GENERATION.md) file for more information.
+
 ### Build & Run
-Standalone [build.sh script](build.sh) is used for building purposed. Just run from your terminal:  
+Standalone [build.sh script](build.sh) is used for building purposes. Just run from your terminal:  
 
 ```bash
 build.sh
