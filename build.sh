@@ -26,7 +26,8 @@ cmake -B build \
     -DOPENSSL_ROOT_DIR="$OPENSSL_DIR" \
     -DOPENSSL_INCLUDE_DIR="$OPENSSL_DIR/include" \
     -DOPENSSL_CRYPTO_LIBRARY="$OPENSSL_DIR/lib/libcrypto.dylib" \
-    -DOPENSSL_SSL_LIBRARY="$OPENSSL_DIR/lib/libssl.dylib"
+    -DOPENSSL_SSL_LIBRARY="$OPENSSL_DIR/lib/libssl.dylib" \
+    -DCMAKE_BUILD_TYPE=Release
 
 # Make the magic happens !!
 cmake --build build -j"$(sysctl -n hw.ncpu)"
