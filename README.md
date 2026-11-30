@@ -34,22 +34,27 @@ brew install openssl@3
 
 `jwt-cpp` is handled inside [CMakeLists.txt](CmakeLists.txt) and is directly fetched from [official GitHub repository](https://github.com/Thalhammer/jwt-cpp).
 
-### Key generation
+### Helper scripts
+[scripts](/scripts) folder contains several usefull scripts:
+  - `build.sh` - used for project deps installation, test setup and project build
+  - `gen_keys.sh` - used for generating private/public keypairs used for signing and verification
+  - `run_tests.sh` - executes project test suite
+
+#### Key generation
 > [!IMPORTANT]
 > You must generate your Ed25519 key pair before running the demo. The application expects ed25519_private.pem and ed25519_public.pem (or custom paths configured in .env) to exist on disk.
 
 You can create keys manually, or use `gen_keys.sh` script. See [KEY_GENERATION](KEY_GENERATION.md) file for more information.
 
-### Build & Run
-Standalone [build.sh script](build.sh) is used for building purposes. Just run from your terminal:  
+#### Build & run
+Standalone [build.sh script](scripts/build.sh) is used for building purposes. Just run from your terminal:  
 
 ```bash
-build.sh
+./scripts/build.sh
 ```
-
-After build completes, you can run the project:
+After the build completes, you can run the project:
 ```bash
-./build/jws_demo
+./build/jws_mac_demo
 ```
 
 # Contributing

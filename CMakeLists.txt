@@ -42,6 +42,43 @@ add_executable(${PROJECT_NAME}
 
 target_include_directories(${PROJECT_NAME} PRIVATE include)
 
+# Testing
+enable_testing()
+
+set(JWS_TEST_TARGETS
+    test_token_lifecycle
+    test_tampering
+    test_claims_expiry
+)
+
+foreach(test_name IN LISTS JWS_TEST_TARGETS)
+    add_executable(${test_name}
+        tests/${test_name}.cpp
+        tests/test_helpers.hpp
+        include/EnvReader.hpp
+        include/JWSService.hpp
+    )
+
+    target_include_directories(${test_name} PRIVATE include tests)
+
+    target_link_libraries(${test_name} PRIVATE
+        jwt-cpp::jwt-cpp
+        OpenSSL::SSL
+        OpenSSL::Crypto
+    )
+
+    if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+        target_compile_options(${test_name} PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
+
+    add_test(
+        NAME ${test_name}
+        COMMAND ${test_name}
+        WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+    )
+endforeach()
+
+
 # Linking
 target_link_libraries(${PROJECT_NAME} PRIVATE
     jwt-cpp::jwt-cpp
