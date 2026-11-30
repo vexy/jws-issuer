@@ -49,6 +49,7 @@ set(JWS_TEST_TARGETS
     test_token_lifecycle
     test_tampering
     test_claims_expiry
+    test_key_rotation
 )
 
 foreach(test_name IN LISTS JWS_TEST_TARGETS)

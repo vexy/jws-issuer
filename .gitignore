@@ -23,6 +23,7 @@ jws_mac_demo
 *.pem
 *.key
 *.pub
+keys/
 
 # macOS system files
 .DS_Store
